@@ -1,0 +1,57 @@
+---
+layout: default
+---
+{% assign cv = site.data.cv.cv %}
+<div class="post cv-page">
+  <header class="post-header cv-header">
+    <div>
+      <h1 class="post-title">{{ page.title }}</h1>
+      {% if cv.name %}
+        <p class="post-description">{{ cv.name }}</p>
+      {% endif %}
+    </div>
+    {% if cv.email %}
+      <div class="cv-contact">
+        <a href="mailto:{{ cv.email }}">{{ cv.email }}</a>
+      </div>
+    {% endif %}
+  </header>
+
+  <article>
+    {% if cv and cv.sections %}
+      {% for section in cv.sections %}
+        {% assign section_name = section[0] %}
+        {% assign entries = section[1] %}
+        <section class="cv-section" id="{{ section_name | slugify }}">
+          <h2 class="section-heading">{{ section_name }}</h2>
+          <div class="cv-list">
+            {% for entry in entries %}
+              <div class="cv-entry">
+                <div class="cv-date">
+                  {% if entry.start_date %}
+                    <span>{{ entry.start_date }}{% if entry.end_date %} – {{ entry.end_date }}{% endif %}</span>
+                  {% elsif entry.label %}
+                    <span>{{ entry.label }}</span>
+                  {% endif %}
+                  {% if entry.location %}
+                    <span class="cv-loc">{{ entry.location }}</span>
+                  {% endif %}
+                </div>
+                <div class="cv-main">
+                  {% if entry.studyType or entry.area %}
+                    <h3 class="cv-title">{{ entry.studyType }}{% if entry.area %} in {{ entry.area }}{% endif %}</h3>
+                    {% if entry.institution %}
+                      <p class="cv-sub">{{ entry.institution }}</p>
+                    {% endif %}
+                  {% elsif entry.details %}
+                    <p class="cv-details">{{ entry.details }}</p>
+                  {% endif %}
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        </section>
+      {% endfor %}
+    {% endif %}
+  </article>
+</div>

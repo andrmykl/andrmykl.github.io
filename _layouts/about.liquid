@@ -1,0 +1,42 @@
+---
+layout: default
+---
+<div class="post home-post">
+  <header class="post-header home-header">
+    <h1 class="post-title">{{ site.title }}</h1>
+    <p class="desc">{{ page.subtitle }}</p>
+  </header>
+
+  <div class="home-layout">
+    <div class="home-prose">
+      {{ content }}
+    </div>
+
+    {% if page.profile %}
+      <aside class="home-profile">
+        {% if page.profile.image %}
+          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
+          {% capture sizes %}(min-width: 768px) 225px, 140px{% endcapture %}
+          <div class="profile-frame">
+            {%
+              include figure.liquid loading="eager" path=profile_image_path class="profile-photo" sizes=sizes alt=site.title
+              cache_bust=true
+            %}
+          </div>
+        {% endif %}
+        {% if page.profile.more_info %}
+          <div class="more-info">{{ page.profile.more_info }}</div>
+        {% endif %}
+      </aside>
+    {% endif %}
+  </div>
+
+  {% if page.announcements and page.announcements.enabled %}
+    <section class="home-section">
+      <h2 class="section-heading">
+        <a href="{{ '/news/' | relative_url }}">News</a>
+      </h2>
+      {% include news.liquid limit=true %}
+    </section>
+  {% endif %}
+</div>

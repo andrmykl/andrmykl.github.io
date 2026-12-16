@@ -1,0 +1,26 @@
+<div class="news-list">
+  {% if site.news != blank %}
+    {% assign news = site.news | reverse %}
+    {% if include.limit and page.announcements.limit %}
+      {% assign news_limit = page.announcements.limit %}
+    {% else %}
+      {% assign news_limit = site.news | size %}
+    {% endif %}
+    {% for item in news limit: news_limit %}
+      <div class="news-row">
+        <time class="news-date" datetime="{{ item.date | date: '%Y-%m-%d' }}">
+          {{ item.date | date: '%b %d, %Y' }}
+        </time>
+        <div class="news-content">
+          {% if item.inline %}
+            {{ item.content | remove: '<p>' | remove: '</p>' | emojify }}
+          {% else %}
+            <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+          {% endif %}
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p>No news so far...</p>
+  {% endif %}
+</div>

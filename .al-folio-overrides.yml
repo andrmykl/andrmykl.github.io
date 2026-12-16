@@ -1,10 +1,52 @@
 ---
 version: 1
 overrides:
+  _includes/footer.liquid:
+    owner: al_folio_core
+    gem_version: 1.0.11
+    upstream_path: _includes/footer.liquid
+    upstream_sha256: 65219faad5445eb4456649d77921acd07845875bbcad4fb8f33b12b3d52d96d2
+    local_sha256: 01373c96dbe84fea9b3d5169cd5f92a42833793a57139468efe07eddc02996e2
+    acknowledged_at: '2026-12-16'
+  _includes/header.liquid:
+    owner: al_folio_core
+    gem_version: 1.0.11
+    upstream_path: _includes/header.liquid
+    upstream_sha256: c8663513baded68d9fa5fbe4d6363a976535bbe201efe5138243d0ff03101058
+    local_sha256: 9d2a65d8a01d18175062f13a61405761dba6599d3305a7ab4a496c52a1288311
+    acknowledged_at: '2026-12-16'
+  _includes/news.liquid:
+    owner: al_folio_core
+    gem_version: 1.0.11
+    upstream_path: _includes/news.liquid
+    upstream_sha256: 2a37611539b5b3d59050cc20b8d008ca070e253d953724f6499a422e9b186f63
+    local_sha256: 2c91c951abad8e867b464e8f06ba223a1f22aa3698f6933c28bd6dc7b31e2a08
+    acknowledged_at: '2026-12-16'
+  _layouts/about.liquid:
+    owner: al_folio_core
+    gem_version: 1.0.11
+    upstream_path: _layouts/about.liquid
+    upstream_sha256: 2c28eb83b71fe65f252202c11f0b4a19a9b6f1faccdc870b4f91c4ea51d0c6f1
+    local_sha256: b554c1502dd8f8171afd66937236dbf0b76ed7d1dad733ee4f281b29fce48df7
+    acknowledged_at: '2026-12-16'
+  _layouts/cv.liquid:
+    owner: al_folio_core
+    gem_version: 1.0.11
+    upstream_path: _layouts/cv.liquid
+    upstream_sha256: c586e8051e785b492a0f4452c4e06798d47a8c363d29487e48de4fcd9851700e
+    local_sha256: 8ac310f9cf08392628394b9d06607f70a802db985de1128d86e6e917b9927d59
+    acknowledged_at: '2026-12-16'
+  _layouts/default.liquid:
+    owner: al_folio_core
+    gem_version: 1.0.11
+    upstream_path: _layouts/default.liquid
+    upstream_sha256: 4b713c35f7383692b99f4f1086123acbc3cb247e775a4cebe39985b5302fb9b2
+    local_sha256: '0006662695142c45bf4e74ab770ed6df9cb14cba8782df6f25c848a18cafad76'
+    acknowledged_at: '2026-12-16'
   assets/js/theme.js:
     owner: al_folio_core
     gem_version: 1.0.11
     upstream_path: assets/js/theme.js
     upstream_sha256: 404c3e26402451496cffea06946c5dd061c76c8512328bfdcbe2c3572052855e
-    local_sha256: e27a11cc63208c84ddc2b53d0039f83768cee8c08d5543f2d69b66ac32d57f12
-    acknowledged_at: "2026-06-28"
+    local_sha256: 991ac23a5c32a4747f07483186baca484c4c74706f28fb0c74b56a81eb5aa13f
+    acknowledged_at: '2026-12-16'

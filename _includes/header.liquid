@@ -1,0 +1,35 @@
+<header class="site-header">
+  <nav id="navbar" class="site-nav container" role="navigation" aria-label="Main navigation">
+    <div class="site-brand-slot">
+      {% if page.permalink != '/' %}
+        <a class="site-brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+      {% endif %}
+    </div>
+
+    <ul class="site-nav-list">
+      {% for p in site.pages %}
+        {% if p.permalink == '/' %}{% assign about_title = p.title %}{% endif %}
+      {% endfor %}
+
+      <li class="site-nav-item {% if page.permalink == '/' %}active{% endif %}">
+        <a class="site-nav-link" href="{{ '/' | relative_url }}"{% if page.permalink == '/' %} aria-current="page"{% endif %}>
+          {{- about_title | default: 'Home' -}}
+        </a>
+      </li>
+
+      {% assign sorted_pages = site.pages | sort: 'nav_order' %}
+      {% for p in sorted_pages %}
+        {% if p.nav and p.autogen == null and p.dropdown != true %}
+          {% assign parent_link = p.permalink | remove: 'index.html' %}
+          {% assign is_active = false %}
+          {% if page.url contains parent_link %}{% assign is_active = true %}{% endif %}
+          <li class="site-nav-item {% if is_active %}active{% endif %}">
+            <a class="site-nav-link" href="{{ p.url | relative_url }}"{% if is_active %} aria-current="page"{% endif %}>
+              {{- p.title -}}
+            </a>
+          </li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+  </nav>
+</header>

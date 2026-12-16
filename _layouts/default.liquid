@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+  <!-- Head -->
+  <head>
+    {% if page.redirect %}
+      {% if page.redirect == true %}
+        {% assign redirect = site.baseurl | append: '/' %}
+      {% elsif page.redirect contains '://' %}
+        {% assign redirect = page.redirect %}
+      {% else %}
+        {% assign redirect = page.redirect | relative_url %}
+      {% endif %}
+      <meta http-equiv="refresh" content="3; url={{ redirect }}">
+    {% endif %}
+    {% include head.liquid %}
+    <link rel="stylesheet" href="{{ '/assets/css/custom.css' | relative_url | bust_file_cache }}">
+  </head>
+
+  <!-- Body -->
+  <body class="site-body">
+    <div class="mesh-backdrop" aria-hidden="true">
+      <canvas id="mesh-canvas"></canvas>
+    </div>
+
+    <!-- Header -->
+    {% include header.liquid %}
+
+    <!-- Content -->
+    <main class="container site-main" role="main">
+      {{ content }}
+    </main>
+
+    <!-- Footer -->
+    {% include footer.liquid %}
+
+    <!-- JavaScripts -->
+    {% include scripts.liquid %}
+    <script defer src="{{ '/assets/js/feec-mesh.js' | relative_url | bust_file_cache }}"></script>
+  </body>
+</html>
