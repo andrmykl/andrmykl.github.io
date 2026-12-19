@@ -18,8 +18,8 @@
 
   <!-- Body -->
   <body class="site-body">
-    <div class="mesh-backdrop" aria-hidden="true">
-      <canvas id="mesh-canvas"></canvas>
+    <div class="flow-backdrop" aria-hidden="true">
+      <canvas id="flow-canvas"></canvas>
     </div>
 
     <!-- Header -->
@@ -35,6 +35,6 @@
 
     <!-- JavaScripts -->
     {% include scripts.liquid %}
-    <script defer src="{{ '/assets/js/feec-mesh.js' | relative_url | bust_file_cache }}"></script>
+    <script defer src="{{ '/assets/js/euler-contours.js' | relative_url | bust_file_cache }}"></script>
   </body>
 </html>
