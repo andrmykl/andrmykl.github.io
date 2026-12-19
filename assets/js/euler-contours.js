@@ -14,6 +14,10 @@
   let pointer = { x: -9999, y: -9999, active: false };
   let rafId = null;
 
+  // Isotropic physical length scale (CSS pixels) so vortices keep identical
+  // natural proportions on phones, tablets, and ultrawide desktops.
+  const SCALE = 380;
+
   // Marching squares lookup table: pairs of edge indices (0:top, 1:right, 2:bottom, 3:left)
   const CASES = [
     [],
@@ -34,44 +38,52 @@
     [],
   ];
 
-  // Smooth multi-vortex 2D Euler streamfunction psi(x, y, t)
-  function evalPsi(nx, ny, t) {
-    const v1x = 0.22 + 0.045 * Math.sin(t * 0.34);
-    const v1y = 0.34 + 0.06 * Math.cos(t * 0.29);
-    const v2x = 0.52 + 0.05 * Math.cos(t * 0.26 + 1.1);
-    const v2y = 0.46 - 0.05 * Math.sin(t * 0.31);
-    const v3x = 0.78 + 0.04 * Math.sin(t * 0.38 + 2.3);
-    const v3y = 0.30 + 0.065 * Math.cos(t * 0.27 + 0.7);
-    const v4x = 0.36 + 0.035 * Math.cos(t * 0.41 + 0.4);
-    const v4y = 0.68 + 0.04 * Math.sin(t * 0.33);
+  // Isotropic multi-vortex 2D Euler streamfunction psi(px, py, t)
+  function evalPsi(px, py, t, pointerPx, pointerPy) {
+    const v0x = -0.22 + 0.08 * Math.sin(t * 0.34);
+    const v0y = -0.10 + 0.06 * Math.cos(t * 0.29);
 
-    const a = 0.95 * Math.exp(-((nx - v1x) ** 2 * 16 + (ny - v1y) ** 2 * 7.5));
-    const b = -1.05 * Math.exp(-((nx - v2x) ** 2 * 14 + (ny - v2y) ** 2 * 6.5));
-    const c = 0.9 * Math.exp(-((nx - v3x) ** 2 * 15 + (ny - v3y) ** 2 * 7.0));
-    const d = -0.65 * Math.exp(-((nx - v4x) ** 2 * 18 + (ny - v4y) ** 2 * 8.0));
+    const v1x = 0.26 + 0.08 * Math.cos(t * 0.26 + 1.1);
+    const v1y = 0.06 - 0.06 * Math.sin(t * 0.31);
 
-    // Gentle shear background flow
-    const shear = 0.22 * (ny - 0.45) + 0.09 * Math.sin(nx * 5.2 + t * 0.22) * Math.cos(ny * 3.1);
+    const v2x = -0.95 + 0.09 * Math.cos(t * 0.32 + 0.4);
+    const v2y = -0.05 + 0.07 * Math.sin(t * 0.27);
 
-    let p = a + b + c + d + shear;
+    const v3x = 0.96 + 0.09 * Math.sin(t * 0.36 + 2.1);
+    const v3y = -0.13 + 0.07 * Math.cos(t * 0.25 + 0.7);
+
+    const v4x = -1.68 + 0.08 * Math.sin(t * 0.29 + 1.5);
+    const v4y = 0.09 + 0.06 * Math.cos(t * 0.33);
+
+    const v5x = 1.68 + 0.08 * Math.cos(t * 0.30 + 2.6);
+    const v5y = 0.08 - 0.06 * Math.sin(t * 0.28);
+
+    const g0 = 0.98 * Math.exp(-((px - v0x) ** 2 + (py - v0y) ** 2) / 0.24);
+    const g1 = -1.02 * Math.exp(-((px - v1x) ** 2 + (py - v1y) ** 2) / 0.26);
+    const g2 = -0.92 * Math.exp(-((px - v2x) ** 2 + (py - v2y) ** 2) / 0.30);
+    const g3 = 0.92 * Math.exp(-((px - v3x) ** 2 + (py - v3y) ** 2) / 0.28);
+    const g4 = 0.78 * Math.exp(-((px - v4x) ** 2 + (py - v4y) ** 2) / 0.32);
+    const g5 = -0.78 * Math.exp(-((px - v5x) ** 2 + (py - v5y) ** 2) / 0.32);
+
+    const shear = 0.22 * py + 0.085 * Math.sin(px * 2.4 + t * 0.22) * Math.cos(py * 2.2);
+
+    let p = g0 + g1 + g2 + g3 + g4 + g5 + shear;
     if (pointer.active) {
-      const px = pointer.x / width;
-      const py = pointer.y / height;
-      p += 0.35 * Math.exp(-((nx - px) ** 2 * 32 + (ny - py) ** 2 * 16));
+      p += 0.35 * Math.exp(-((px - pointerPx) ** 2 + (py - pointerPy) ** 2) / 0.14);
     }
     return p;
   }
 
   function resize() {
     const rect = canvas.parentElement.getBoundingClientRect();
-    width = Math.max(rect.width, 320);
+    width = Math.max(rect.width, 280);
     height = Math.max(rect.height, 260);
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.floor(width * dpr);
     canvas.height = Math.floor(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const cell = width < 640 ? 14 : 16;
+    const cell = width < 640 ? 10 : 14;
     cols = Math.ceil(width / cell);
     rows = Math.ceil(height / cell);
     field = new Float32Array((cols + 1) * (rows + 1));
@@ -101,12 +113,17 @@
 
     const dx = width / cols;
     const dy = height / rows;
+    const cx = width * 0.5;
+    const cy = height * 0.44;
+    const pointerPx = (pointer.x - cx) / SCALE;
+    const pointerPy = (pointer.y - cy) / SCALE;
 
     for (let r = 0; r <= rows; r++) {
-      const ny = r / rows;
+      const py = (r * dy - cy) / SCALE;
       const rowOffset = r * (cols + 1);
       for (let c = 0; c <= cols; c++) {
-        field[rowOffset + c] = evalPsi(c / cols, ny, t);
+        const px = (c * dx - cx) / SCALE;
+        field[rowOffset + c] = evalPsi(px, py, t, pointerPx, pointerPy);
       }
     }
 
