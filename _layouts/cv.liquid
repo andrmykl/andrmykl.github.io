@@ -4,12 +4,7 @@ layout: default
 {% assign cv = site.data.cv.cv %}
 <div class="post cv-page">
   <header class="post-header cv-header">
-    <div>
-      <h1 class="post-title">{{ page.title }}</h1>
-      {% if cv.name %}
-        <p class="post-description">{{ cv.name }}</p>
-      {% endif %}
-    </div>
+    <h1 class="post-title">{{ page.title }}</h1>
     {% if cv.email %}
       <div class="cv-contact">
         <a href="mailto:{{ cv.email }}">{{ cv.email }}</a>
