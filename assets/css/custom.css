@@ -78,7 +78,7 @@ body.site-body {
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 860px !important;
+  max-width: 910px !important;
   margin-left: auto;
   margin-right: auto;
   padding-left: 1.5rem;
@@ -86,11 +86,11 @@ body.site-body {
   box-sizing: border-box;
 }
 
-/* Header & Navigation (non-fixed, sharp underline) */
+/* Header & Navigation (borderless — sits cleanly in the open mesh) */
 .site-header {
   position: relative;
   z-index: 2;
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 0;
 }
 
 .site-nav {
@@ -98,8 +98,8 @@ body.site-body {
   align-items: baseline;
   justify-content: space-between;
   gap: 1.5rem;
-  padding-top: 1.25rem;
-  padding-bottom: 1.15rem;
+  padding-top: 1.5rem;
+  padding-bottom: 0.75rem;
 }
 
 .site-brand {
@@ -237,8 +237,8 @@ a:hover {
 
 .home-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 220px;
-  gap: 3.2rem;
+  grid-template-columns: minmax(0, 1fr) 275px;
+  gap: 3rem;
   align-items: start;
 }
 
@@ -530,15 +530,15 @@ a:hover {
     order: -1;
     display: flex;
     align-items: center;
-    gap: 1.1rem;
-    padding-bottom: 1.25rem;
+    gap: 1.25rem;
+    padding-bottom: 1.35rem;
     border-bottom: 1px solid var(--rule);
   }
 
   .profile-frame {
-    width: 90px;
+    width: 132px;
     flex-shrink: 0;
-    padding: 0.18rem;
+    padding: 0.2rem;
   }
 
   .more-info {

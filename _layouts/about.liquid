@@ -16,7 +16,7 @@ layout: default
       <aside class="home-profile">
         {% if page.profile.image %}
           {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-          {% capture sizes %}(min-width: 768px) 225px, 140px{% endcapture %}
+          {% capture sizes %}(min-width: 768px) 275px, 160px{% endcapture %}
           <div class="profile-frame">
             {%
               include figure.liquid loading="eager" path=profile_image_path class="profile-photo" sizes=sizes alt=site.title
